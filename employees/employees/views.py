@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Employee
+from django.shortcuts import get_object_or_404, redirect
 
 
 # Create your views here.
@@ -28,3 +29,8 @@ def employee_detail(request, id):
         'employee': employee
     }
     return render(request, 'employee_detail.html', context=context)
+
+def delete_employee(request, id):
+    employee = Employee.objects.get(id=id)
+    employee.delete()
+    return redirect('home')
