@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+</head>
+<body>
+    {% with emp=employee %}
+    <h3> Details of {{emp.fullname}} <h3>
+    <img src="{{emp.emp_img.url}}" alt="Employee Image" width="200" height="200">   
+    <p> First Name : {{emp.first_name}} <br> Last Name : {{emp.last_name}} <br> email : {{emp.email}} <br> age : {{emp.age}} <br> salary : {{emp.salary}}
+    <br> Designation : {{emp.designation}} <br> Department : {{emp.department}} <br> Joining Date : {{emp.joining_date}} <br> Manager : {{emp.manager}} </p>
+    {% endwith %}
+</body>
+</html>

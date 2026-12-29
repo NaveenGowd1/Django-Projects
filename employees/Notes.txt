@@ -1,0 +1,89 @@
+Migrations:
+
+
+when you create you first app in the project for the first time there will be a database created without any structure.
+to migrate the default migrations created by django defaulty you should run "python manage.py migrate".
+
+if you have made any changes in your models.py of your app.
+
+    enter "python manage.py makemigrations" -- which will create a initial migration file in migrations folder which consists of the instructions to database to createthe tables with regards to models.
+
+    the instructions in that migration file will be in a structure of class that database can acquire those tables.
+
+    python manage.py migrate -- it will run those migrations file with database which will create tables in db.
+
+makemigrations creates migration files.
+
+migrate applies migrations to the database.
+
+------------------------------------------------------------------------------------------------------------------------------
+
+Django Model?
+
+1. A Django Model is a Python class that represents the structure of data stored in a database.
+
+2. Django models are part of Django's ORM (Object-Relational Mapper).
+
+3. ORM allows us to interact with databases using Python instead of writing SQL queries directly.
+
+How Django Models Work?
+
+Django models follow this process:
+
+Define a model using a Python class.
+Generate migrations.
+Apply migrations to the database.
+Use the Django ORM to perform database operations.
+
+-----------------------------------
+Django Model fields:
+
+Django provides different field types to store different kinds of data
+
+String fields-
+    name = models.CharField(max_length=100)
+    description = models.TextField()
+
+    CharField: Stores strings with a defined maximum length.
+    TextField: Stores larger amounts of text.
+
+Numeric fields-
+
+    age = models.IntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    rating = models.FloatField()
+
+Boolean fields-
+
+    is_active = models.BooleanField(default=True)
+
+Date&Time fields-
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    Difference:
+
+    auto_now_add=True: Automatically sets the timestamp when an object is created.
+    auto_now=True: Automatically updates the timestamp whenever the model is saved.
+
+Other common fields-
+
+    email = models.EmailField()
+    website = models.URLField()
+    image = models.ImageField(upload_to="images/")
+    document = models.FileField(upload_to="documents/")
+    data = models.JSONField(default=dict)
+    identifier = models.UUIDField()
+
+------------------------------------------------
+
+Django Model Field Options:
+
+Field options control how fields behave.
+
+1. null=True - Allows the database to store NULL.
+2. blank=True - Allows the field to be empty during Django form and model validation.
+3. unique=True - Prevents duplicate email values.
+4. default - Provides a default value.
+5. db_index=True - Creates a database index to help optimize certain queries.

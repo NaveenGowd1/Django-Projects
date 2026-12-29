@@ -1,0 +1,30 @@
+from django.shortcuts import render
+from django.http import HttpResponse
+from .models import Employee
+
+
+# Create your views here.
+# def home(request):
+    
+#     employees = Employee.objects.all().filter(is_active=False)
+#     print(employees)
+    
+#     # for obj in employees:
+#     #     print(obj.fullname())
+#     #     print(obj.email)
+    
+#     return HttpResponse("Welcome to the Employee Management System!")
+
+def home(request):
+    employees = Employee.objects.all()
+    context = {
+        'employees': employees
+    }
+    return render(request, 'home.html', context= context)
+
+def employee_detail(request, id):
+    employee = Employee.objects.get(id=id)
+    context = {
+        'employee': employee
+    }
+    return render(request, 'employee_detail.html', context=context)

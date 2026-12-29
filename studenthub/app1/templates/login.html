@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Page</title>
+  </head>
+  <body>
+    <h2>Welcome to Login Page</h2>
+    <p>Login</p>
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    <form method="POST">
+      {% csrf_token %}
+      <label>Username:</label>
+      <input
+        type="text"
+        name="username"
+        placeholder="Enter username"
+      /><br /><br />
+      <label>Password:</label>
+      <input
+        type="password"
+        name="password"
+        placeholder="Enter Password"
+      /><br /><br />
+      <button type="submit">Login</button><br /><br />
+    </form>
+
+    <p>First time - <a href="{% url 'register' %}">Register</a></p>
+  </body>
+</html>
