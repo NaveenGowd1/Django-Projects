@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Employee
 from django.shortcuts import get_object_or_404, redirect
+from .forms import EmployeeForm
 
 
 # Create your views here.
@@ -34,3 +35,19 @@ def delete_employee(request, id):
     employee = Employee.objects.get(id=id)
     employee.delete()
     return redirect('home')
+
+def add_employee(request):
+    
+    if request.method == 'POST':
+        form = EmployeeForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+        
+    else: 
+        form = EmployeeForm()
+    
+    context = {
+        'form' : form
+    }
+    return render(request, 'add_employee.html', context=context)

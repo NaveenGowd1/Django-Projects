@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=999">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,9 @@
     {% endfor %} {% endcomment %}
     <div class="table-container">
         <h2>Employee List</h2>
+        <div class = "button-container">
+            <a class="add-employee-button" href="{% url 'add_employee' %}"> Add Employee </a>
+        </div>
         {% if employees %}
             <table>
                 <thead>

@@ -120,8 +120,8 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_DIRS = [
-    'employees/static']
+# STATICFILES_DIRS = [
+#     'employees/static']
 
 
 MEDIA_URL = '/media/'
