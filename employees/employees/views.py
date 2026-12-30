@@ -51,3 +51,21 @@ def add_employee(request):
         'form' : form
     }
     return render(request, 'add_employee.html', context=context)
+
+def update_employee(request, id):
+    employee = get_object_or_404(Employee, id=id)
+    
+    if request.method == "POST":
+        form = EmployeeForm(request.POST, request.FILES, instance=employee)
+        
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+        
+    else:
+        form = EmployeeForm(instance=employee)
+        
+    context = {'form':form}
+    
+    return render(request, 'edit_employee.html', context)
+
