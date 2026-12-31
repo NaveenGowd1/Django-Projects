@@ -27,6 +27,7 @@ urlpatterns = [
     path('', home, name='home'),
     path('employees/', include('employees.urls')),
     path('register/', account_views.register, name='register'),
+    path('login/', account_views.login_func, name='login'),
     
 ]
 
