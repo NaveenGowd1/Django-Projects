@@ -40,6 +40,10 @@ INSTALLED_APPS = [
     
     'employees',
     'accounts',
+    'crispy_forms',
+    'crispy_tailwind',
+    'tailwind',
+    'emptheme',
 ]
 
 MIDDLEWARE = [
@@ -129,3 +133,9 @@ MEDIA_ROOT = BASE_DIR / 'employees' / 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "tailwind"
+CRISPY_TEMPLATE_PACK = "tailwind"
+
+TAILWIND_APP_NAME = 'emptheme'
+LOGIN_URL = 'login'

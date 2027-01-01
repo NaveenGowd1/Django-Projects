@@ -28,8 +28,11 @@ urlpatterns = [
     path('employees/', include('employees.urls')),
     path('register/', account_views.register, name='register'),
     path('login/', account_views.login_func, name='login'),
+    path('logout/', account_views.logout_func, name='logout')
     
 ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
+    
+handler403 = 'employees.views.custom_403'
