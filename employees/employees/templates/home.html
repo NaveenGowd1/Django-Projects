@@ -1,68 +1,240 @@
 {% load static %}
-
+{% load tailwind_tags %}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=999">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    {% tailwind_css %}
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home page</title>
+    <title>Employee Management</title>
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-</head>
-<body>
-    {% comment %} {% for emp in employees %}
-        {{emp.fullname}}
-    
-    {% endfor %} {% endcomment %}
-    <div class="table-container">
-        <h2>Employee List</h2>
-        <div class = "button-container">
-            <a class="add-employee-button" href="{% url 'add_employee' %}"> Add Employee </a>
+
+<body class="bg-slate-100 min-h-screen text-slate-800">
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 py-10">
+
+        <!-- Header -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800">
+                        Employee Management
+                    </h1>
+
+                    <p class="text-gray-500 mt-2">
+                        Manage employee records efficiently
+                    </p>
+                </div>
+
+                <!-- Authentication Buttons -->
+                 {%if user.is_authenticated %}
+                    <div class="flex flex-wrap gap-3">
+                        <p> You are logged in as <span class="font-semibold text-blue-600">{{ user.username }}</span></p>
+                        <a href="{% url 'logout' %}"
+                           class="bg-red-600 hover:bg-red-700 text-white
+                                  px-5 py-2 rounded-lg font-semibold transition">
+                            Logout
+                        </a>
+
+                    </div>
+                {% else %}
+                <div class="flex flex-wrap gap-3">
+
+                    <a href="{% url 'register' %}"
+                       class="bg-slate-200 hover:bg-slate-300 text-slate-800
+                              px-5 py-2 rounded-lg font-semibold transition">
+                        Register
+                    </a>
+
+                    <a href="{% url 'login' %}"
+                       class="bg-blue-600 hover:bg-blue-700 text-white
+                              px-5 py-2 rounded-lg font-semibold transition">
+                        Login
+                    </a>
+
+                </div>
+                {% endif %}
+            </div>
+
         </div>
-        {% if employees %}
-            <table>
-                <thead>
-                    <tr> 
-                        <th> ID </th>
-                        <th> Name </th>
-                        <th> Email </th>
-                        <th> Designation </th>
-                        <th> Salary </th>
-                        <th> Joining date </th>
-                        <th> Actions </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <form class="search-form" action='{% url 'search_employee' %}' method='GET'>
-                        <input type='text' name='query' placeholder='Search by name or email'>
-                        <button type='submit'>Search</button>
-                    </form>
-                    {% for emp in employees %}
-                        <tr>
-                            <td> {{emp.id}} </td>
-                            <td> {{emp.fullname}} </td>
-                            <td> {{emp.email}} </td>
-                            <td> {{emp.designation}} </td>
-                            <td> {{emp.salary}} </td>
-                            <td> {{emp.joining_date}} </td>
-                            <td>
-                                <div>
-                                    <a href="{% url 'employee_detail' emp.id %}"><i class="fas fa-eye">view</i></a>
-                                    <a href="{%url 'edit_employee' emp.id%}"><i class="fas fa-edit">edit</i></a>
-                                    <a href="{% url 'delete_employee' emp.id %}"><i class="fas fa-trash">delete</i></a>
-                                </div>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        {% else %}
-            <div class="empty-message">No employees found.</div>
-        {% endif %}
-</div>
+
+        <!-- Employee Table Card -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+            <!-- Table Heading and Add Button -->
+            <div class="flex flex-col md:flex-row md:items-center
+                        md:justify-between gap-4 mb-6">
+
+                <h2 class="text-2xl font-bold text-slate-800">
+                    Employee List
+                </h2>
+
+                {% if perms.employees.add_employee %}
+                    <a href="{% url 'add_employee' %}"
+                       class="inline-flex items-center justify-center gap-2
+                              bg-green-600 hover:bg-green-700 text-white
+                              px-5 py-3 rounded-lg font-semibold transition">
+
+                    <i class="fas fa-plus"></i>
+                        Add Employee
+
+                    </a>
+                {% endif %}
+            </div>
+
+            <!-- Search Form -->
+            <form action="{% url 'search_employee' %}"
+                  method="GET"
+                  class="flex flex-col sm:flex-row gap-3 mb-6">
+
+                <input
+                    type="text"
+                    name="query"
+                    placeholder="Search by name or email"
+                    value="{{ request.GET.query }}"
+                    class="w-full sm:max-w-md px-4 py-3 border border-slate-300
+                           rounded-lg bg-white text-slate-800
+                           focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white
+                               px-6 py-3 rounded-lg font-semibold transition">
+
+                    <i class="fas fa-search mr-2"></i>
+                    Search
+
+                </button>
+
+            </form>
+
+            <!-- Employee Table -->
+            {% if employees %}
+
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+
+                    <table class="w-full min-w-[850px] text-sm text-left">
+
+                        <thead class="bg-slate-800 text-white uppercase text-xs">
+
+                            <tr>
+                                <th class="px-5 py-4">ID</th>
+                                <th class="px-5 py-4">Name</th>
+                                <th class="px-5 py-4">Email</th>
+                                <th class="px-5 py-4">Designation</th>
+                                <th class="px-5 py-4">Salary</th>
+                                <th class="px-5 py-4">Joining Date</th>
+                                <th class="px-5 py-4">Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-200">
+
+                            {% for emp in employees %}
+
+                                <tr class="hover:bg-blue-50 transition">
+
+                                    <td class="px-5 py-4 font-semibold text-blue-600">
+                                        {{ emp.id }}
+                                    </td>
+
+                                    <td class="px-5 py-4 font-medium">
+                                        {{ emp.fullname }}
+                                    </td>
+
+                                    <td class="px-5 py-4">
+                                        {{ emp.email }}
+                                    </td>
+
+                                    <td class="px-5 py-4 text-green-700 font-medium">
+                                        {{ emp.designation }}
+                                    </td>
+
+                                    <td class="px-5 py-4 font-semibold">
+                                        {{ emp.salary }}
+                                    </td>
+
+                                    <td class="px-5 py-4">
+                                        {{ emp.joining_date }}
+                                    </td>
+
+                                    <!-- Action Buttons -->
+                                    <td class="px-5 py-4">
+
+                                        <div class="flex items-center gap-3">
+
+                                            <!-- View -->
+                                            <a href="{% url 'employee_detail' emp.id %}"
+                                               title="View Employee"
+                                               class="text-blue-600 hover:text-blue-800">
+
+                                                <i class="fas fa-eye text-lg"></i>
+
+                                            </a>
+
+                                            <!-- Edit -->
+                                            <a href="{% url 'edit_employee' emp.id %}"
+                                               title="Edit Employee"
+                                               class="text-amber-500 hover:text-amber-700">
+
+                                                <i class="fas fa-edit text-lg"></i>
+
+                                            </a>
+
+                                            <!-- Delete -->
+                                            <a href="{% url 'delete_employee' emp.id %}"
+                                               title="Delete Employee"
+                                               class="text-red-600 hover:text-red-800">
+
+                                                <i class="fas fa-trash text-lg"></i>
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <!-- Empty State -->
+                <div class="text-center py-12">
+
+                    <i class="fas fa-users text-5xl text-slate-300 mb-4"></i>
+
+                    <h3 class="text-xl font-semibold text-slate-700">
+                        No employees found
+                    </h3>
+
+                    <p class="text-gray-500 mt-2">
+                        Add your first employee to get started.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
 
 </body>
 </html>

@@ -1,27 +1,44 @@
 {% load static %}
-
+{% load tailwind_tags %}
+{% load tailwind_filters %}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=999">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    {% tailwind_css %}
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Employee page</title>
-
+    <title>Add Employee</title>
+     <link rel="stylesheet" href="{% static 'css/common.css' %}">
 </head>
-</head>
-<body align="center">
-    
-    <h1> Add the Details of the Employee </h1>
 
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{form.as_p}}
-        <button type="submit"> Submit </button>
-    </form>
-    
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-3">
+
+    <div class="card">
+        <h2 class="page-title">Add Employee</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form|crispy }}
+
+            <button type="submit" class="btn btn-success">
+                Save Employee
+            </button>
+        </form>
+        <!-- Back Link -->
+        <div class="text-center mt-3">
+            <a href="{% url 'home' %}"
+               class="text-blue-600 hover:underline text-xs font-medium">
+                ← Back to Employee List
+            </a>
+        </div>
+    </div>
+
+        
+
+    </div>
 
 </body>
 </html>

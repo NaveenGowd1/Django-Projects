@@ -1,16 +1,133 @@
+{% load tailwind_tags %}
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {% tailwind_css %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Employee Details</title>
+    <link rel="stylesheet" href="{% static 'css/common.css' %}">
 </head>
-<body>
+
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+
     {% with emp=employee %}
-    <h3> Details of {{emp.fullname}} <h3>
-    <img src="{{emp.emp_img.url}}" alt="Employee Image" width="200" height="200">   
-    <p> First Name : {{emp.first_name}} <br> Last Name : {{emp.last_name}} <br> email : {{emp.email}} <br> age : {{emp.age}} <br> salary : {{emp.salary}}
-    <br> Designation : {{emp.designation}} <br> Department : {{emp.department}} <br> Joining Date : {{emp.joining_date}} <br> Manager : {{emp.manager}} </p>
+
+    <!-- Employee Profile Card -->
+    <div class="bg-white shadow-xl rounded-2xl p-6 w-full max-w-2xl">
+
+        <!-- Header -->
+        <div class="text-center mb-6">
+
+            {% if emp.emp_img %}
+                <img src="{{ emp.emp_img.url }}"
+                     alt="Employee Image"
+                     class="w-28 h-28 rounded-full object-cover
+                            mx-auto border-4 border-blue-100 shadow-md">
+            {% else %}
+                <div class="w-28 h-28 rounded-full bg-slate-200
+                            flex items-center justify-center mx-auto
+                            text-slate-500 text-4xl font-bold">
+                    {{ emp.first_name|first }}
+                </div>
+            {% endif %}
+
+            <h2 class="text-2xl font-bold text-slate-800 mt-4">
+                {{ emp.fullname }}
+            </h2>
+
+            <p class="text-blue-600 font-medium mt-1">
+                {{ emp.designation }}
+            </p>
+
+        </div>
+
+        <!-- Employee Information -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <!-- First Name -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">First Name</p>
+                <p class="font-semibold text-slate-800">
+                    {{ emp.first_name }}
+                </p>
+            </div>
+
+            <!-- Last Name -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">Last Name</p>
+                <p class="font-semibold text-slate-800">
+                    {{ emp.last_name }}
+                </p>
+            </div>
+
+            <!-- Email -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">Email</p>
+                <p class="font-semibold text-slate-800 break-words">
+                    {{ emp.email }}
+                </p>
+            </div>
+
+            <!-- Age -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">Age</p>
+                <p class="font-semibold text-slate-800">
+                    {{ emp.age }}
+                </p>
+            </div>
+
+            <!-- Salary -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">Salary</p>
+                <p class="font-semibold text-slate-800">
+                    {{ emp.salary }}
+                </p>
+            </div>
+
+            <!-- Department -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">Department</p>
+                <p class="font-semibold text-slate-800">
+                    {{ emp.department }}
+                </p>
+            </div>
+
+            <!-- Joining Date -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">Joining Date</p>
+                <p class="font-semibold text-slate-800">
+                    {{ emp.joining_date }}
+                </p>
+            </div>
+
+            <!-- Manager -->
+            <div class="bg-slate-50 p-3 rounded-lg">
+                <p class="text-xs text-slate-500">Manager</p>
+                <p class="font-semibold text-slate-800">
+                    {{ emp.manager|default:"Not Assigned" }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Back Button -->
+        <div class="mt-6 text-center">
+
+            <a href="{% url 'home' %}"
+               class="inline-block bg-blue-600 hover:bg-blue-700
+                      text-white font-semibold px-6 py-2
+                      rounded-lg transition">
+                ← Back to Employee List
+            </a>
+
+        </div>
+
+    </div>
+
     {% endwith %}
+
 </body>
 </html>
