@@ -69,3 +69,14 @@ def update_employee(request, id):
     
     return render(request, 'edit_employee.html', context)
 
+def search_employee(request):
+    employees = Employee.objects.all()
+    query = request.GET.get('query')
+    if query:
+        employees = employees.filter(first_name__icontains=query) | employees.filter(email__icontains=query) | employees.filter(last_name__icontains=query) | employees.filter(designation__icontains=query)
+    
+    context = {
+        'employees': employees
+    }
+    return render(request, 'home.html', context=context)
+

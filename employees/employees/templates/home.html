@@ -36,6 +36,10 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <form class="search-form" action='{% url 'search_employee' %}' method='GET'>
+                        <input type='text' name='query' placeholder='Search by name or email'>
+                        <button type='submit'>Search</button>
+                    </form>
                     {% for emp in employees %}
                         <tr>
                             <td> {{emp.id}} </td>
